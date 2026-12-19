@@ -436,8 +436,8 @@ h3 {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.28fr) minmax(300px, 0.85fr);
-  gap: 2.5rem;
+  grid-template-columns: minmax(0, 1.15fr) minmax(330px, 0.95fr);
+  gap: 2.25rem;
   align-items: center;
 }
 
@@ -621,12 +621,12 @@ h3 {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.35rem 0;
+  padding: 0.15rem 0;
 }
 
 .wafer-svg {
   width: 100%;
-  max-width: 276px;
+  max-width: 390px;
   height: auto;
   overflow: visible;
 }
@@ -635,6 +635,7 @@ h3 {
   fill: none;
   stroke: var(--line);
   stroke-width: 1;
+  transition: stroke 180ms ease, opacity 180ms ease;
 }
 
 .reticle-tick-ring {
@@ -642,8 +643,9 @@ h3 {
   stroke: var(--line-strong);
   stroke-width: 1.2;
   stroke-dasharray: 2 8;
-  transform-origin: 160px 160px;
+  transform-origin: 190px 142px;
   animation: slowSpin 72s linear infinite;
+  transition: stroke 180ms ease, opacity 180ms ease;
 }
 
 @keyframes slowSpin {
@@ -658,31 +660,35 @@ h3 {
 .fringe-ring {
   fill: none;
   stroke: var(--accent);
-  stroke-opacity: 0.22;
-  stroke-width: 1;
+  stroke-opacity: 0.25;
+  stroke-width: 1.1;
   stroke-dasharray: 5 4;
+  transition: stroke-opacity 180ms ease, stroke-width 180ms ease;
 }
 
 .fringe-2 {
   stroke: var(--amber);
-  stroke-opacity: 0.26;
+  stroke-opacity: 0.3;
 }
 
 .dicing-streets line {
   stroke: var(--line);
   stroke-width: 0.85;
+  transition: stroke 180ms ease, opacity 180ms ease;
 }
 
 .wafer-outline {
   fill: none;
   stroke: var(--ink);
-  stroke-opacity: 0.65;
-  stroke-width: 1.6;
+  stroke-opacity: 0.68;
+  stroke-width: 1.65;
+  transition: stroke 180ms ease, stroke-opacity 180ms ease, stroke-width 180ms ease;
 }
 
 .reticle-axes line {
   stroke: var(--amber);
   stroke-width: 1.25;
+  transition: opacity 180ms ease, stroke-width 180ms ease;
 }
 
 .reticle-target {
@@ -690,15 +696,16 @@ h3 {
   stroke: var(--amber);
   stroke-width: 1;
   stroke-dasharray: 4 3;
-  opacity: 0.7;
+  opacity: 0.72;
+  transition: opacity 180ms ease, stroke-width 180ms ease;
 }
 
 .fpa-die {
   fill: var(--surface-subtle);
   stroke: var(--line-strong);
   stroke-width: 1;
-  cursor: crosshair;
-  transition: fill 160ms ease, stroke 160ms ease, transform 160ms ease;
+  cursor: pointer;
+  transition: fill 160ms ease, stroke 160ms ease, opacity 180ms ease;
 }
 
 .fpa-die.active-die {
@@ -711,46 +718,192 @@ h3 {
   stroke: var(--amber);
 }
 
-.fpa-die:hover {
+.fpa-die:hover,
+.fpa-die.selected-die {
   fill: var(--amber);
   stroke: var(--amber);
 }
 
-.wafer-flat-label {
+/* Blueprint Callout Annotations */
+
+.wafer-callout {
+  cursor: pointer;
+}
+
+.callout-line {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  transition: stroke 160ms ease, stroke-width 160ms ease;
+}
+
+.callout-dot {
+  fill: var(--ink);
+  transition: transform 160ms ease, fill 160ms ease;
+}
+
+.callout-dot-accent {
+  fill: var(--accent);
+}
+
+.callout-dot-amber {
+  fill: var(--amber);
+}
+
+.callout-title {
   font-family: var(--font-mono);
-  font-size: 8.5px;
-  letter-spacing: 0.14em;
+  font-size: 9.2px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  fill: var(--ink);
+  transition: fill 160ms ease;
+}
+
+.callout-sub {
+  font-family: var(--font-body);
+  font-size: 8.6px;
   fill: var(--ink-faint);
 }
 
-.panel-readouts {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.6rem;
-  padding-top: 0.6rem;
-  border-top: 1px solid var(--line);
-  font-family: var(--font-mono);
+.wafer-callout:hover .callout-line {
+  stroke: var(--amber);
+  stroke-width: 1.35;
 }
 
-.readout-item {
+.wafer-callout:hover .callout-title {
+  fill: var(--amber);
+}
+
+/* Layer Highlighting States */
+
+.wafer-panel[data-highlight="wafer"] .layer-fpa,
+.wafer-panel[data-highlight="wafer"] .layer-metrology {
+  opacity: 0.25;
+}
+
+.wafer-panel[data-highlight="wafer"] .wafer-outline {
+  stroke: var(--accent);
+  stroke-opacity: 1;
+  stroke-width: 2.3;
+}
+
+.wafer-panel[data-highlight="wafer"] .dicing-streets line {
+  stroke: var(--accent);
+  opacity: 0.55;
+}
+
+.wafer-panel[data-highlight="fpa"] .layer-wafer,
+.wafer-panel[data-highlight="fpa"] .layer-metrology {
+  opacity: 0.25;
+}
+
+.wafer-panel[data-highlight="fpa"] .fpa-die {
+  stroke: var(--amber);
+}
+
+.wafer-panel[data-highlight="fpa"] .fpa-die.prime-die {
+  fill: var(--amber);
+}
+
+.wafer-panel[data-highlight="metrology"] .layer-wafer,
+.wafer-panel[data-highlight="metrology"] .layer-fpa {
+  opacity: 0.22;
+}
+
+.wafer-panel[data-highlight="metrology"] .fringe-ring {
+  stroke-opacity: 0.85;
+  stroke-width: 1.65;
+}
+
+.wafer-panel[data-highlight="metrology"] .reticle-outer-ring,
+.wafer-panel[data-highlight="metrology"] .reticle-tick-ring {
+  stroke: var(--accent);
+}
+
+/* Interactive 3-Pill Legend */
+
+.wafer-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--line);
+}
+
+.legend-pill {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  padding: 0.28rem 0.5rem;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.legend-pill:hover,
+.legend-pill.active {
+  border-color: var(--amber);
+  color: var(--ink);
+  background: var(--amber-soft);
+}
+
+.legend-swatch {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+}
+
+.swatch-wafer {
+  border-radius: 50%;
+  border: 1.6px solid var(--ink);
+}
+
+.swatch-fpa {
+  border-radius: 1.5px;
+  background: var(--amber-soft);
+  border: 1.5px solid var(--amber);
+}
+
+.swatch-metrology {
+  border-radius: 50%;
+  border: 1.5px dashed var(--accent);
+}
+
+/* Plain-English Live Inspector Card */
+
+.wafer-inspector {
+  min-height: 4.55rem;
+  padding: 0.6rem 0.72rem;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  border-left: 2.5px solid var(--amber);
   display: flex;
   flex-direction: column;
-  gap: 0.1rem;
+  justify-content: center;
+  gap: 0.22rem;
 }
 
-.readout-key {
-  font-size: 0.64rem;
+.inspector-title {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
   letter-spacing: 0.08em;
-  color: var(--ink-faint);
+  text-transform: uppercase;
+  color: var(--amber);
 }
 
-.readout-val {
-  font-size: 0.74rem;
-  font-weight: 500;
-  color: var(--ink);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.inspector-desc {
+  font-size: 0.81rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
 }
 
 /* Telemetry Strip */
@@ -1173,12 +1326,12 @@ h3 {
 }
 
 /* ==========================================================================
-   04 // Certifications, Amateur Radio & PGP
+   04 // Certifications & Amateur Radio
    ========================================================================== */
 
 .cert-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 1.15rem;
 }
 
@@ -1455,7 +1608,7 @@ h3 {
   }
 
   .wafer-panel {
-    max-width: 420px;
+    max-width: 460px;
   }
 
   .telemetry-strip {
@@ -1473,10 +1626,6 @@ h3 {
 
   .capability-grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-
-  .cert-grid {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -1499,6 +1648,7 @@ h3 {
 
   .capability-grid,
   .project-grid,
+  .cert-grid,
   .telemetry-strip {
     grid-template-columns: 1fr;
   }
