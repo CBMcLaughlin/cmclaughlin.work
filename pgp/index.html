@@ -1,25 +1,173 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>PGP Public Key</title>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-</head>
-<body>
-    <h1>PGP Public Key</h1>
-    <p><strong>Key ID:</strong>F617EDB8774099AB</p>
-    <p><strong>Fingerprint:</strong>C4C0F2E71458C486B78D377BF617EDB8774099AB</p>
-    
-    <h2>Download Options:</h2>
-    <ul>
-        <li><a href="public-key.asc">Download ASCII armored key</a></li>
-        <li><a href="https://keys.openpgp.org/search?q=connor@cmclaughlin.work">View on OpenPGP Keyserver</a></li>
-    </ul>
-    
-    <h2>Import Instructions:</h2>
-    <pre>curl -s https://cmclaughlin.work/pgp/public-key.asc | gpg --import</pre>
-    
-    <h2>Verification:</h2>
-    <pre>gpg --fingerprint connor@cmclaughlin.com</pre>
-</body>
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PGP Public Key | Connor McLaughlin</title>
+    <meta
+      name="description"
+      content="OpenPGP public key, fingerprint, and verification instructions for Connor McLaughlin."
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("cm-theme");
+          if (saved === "dark" || saved === "light") {
+            document.documentElement.setAttribute("data-theme", saved);
+          } else if (
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches
+          ) {
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" type="text/css" href="../styles/normalize.css" />
+    <link rel="stylesheet" type="text/css" href="../styles/style.css" />
+    <link rel="icon" type="image/png" href="/images/favicon.png" />
+    <script src="../scripts/main.js" defer></script>
+  </head>
+
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand-cluster">
+          <a href="../" class="brand" aria-label="Return to Connor McLaughlin resume">
+            <span class="brand-letters">CM</span>
+          </a>
+          <div class="status-readout">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>PGP // IDENTITY VERIFICATION</span>
+          </div>
+        </div>
+
+        <nav class="site-nav" aria-label="Breadcrumb navigation">
+          <a href="../">&larr; Back to Resume</a>
+        </nav>
+
+        <div class="header-controls">
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            aria-label="Toggle Cleanroom light and Darkroom dark theme"
+          >
+            <span class="theme-indicator" aria-hidden="true"></span>
+            <span class="theme-label" id="theme-label">Cleanroom</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container pgp-container">
+      <section class="pgp-section">
+        <div class="eyebrow-row">
+          <span class="eyebrow-tag">Cryptographic Identity</span>
+          <span class="eyebrow-sep" aria-hidden="true">//</span>
+          <span class="eyebrow-sub">OpenPGP</span>
+        </div>
+        <h1>PGP Public Key</h1>
+        <p class="hero-summary">
+          Use this OpenPGP key to encrypt correspondence or verify signed
+          messages from <code>connor@cmclaughlin.work</code>.
+        </p>
+
+        <div class="pgp-card fiducial-card">
+          <div class="pgp-field">
+            <span class="pgp-label">Key ID</span>
+            <div class="pgp-value-row">
+              <code>F617EDB8774099AB</code>
+              <button
+                type="button"
+                class="copy-mini-btn"
+                data-copy="F617EDB8774099AB"
+              >
+                Copy
+              </button>
+            </div>
+          </div>
+
+          <div class="pgp-field">
+            <span class="pgp-label">Fingerprint</span>
+            <div class="pgp-value-row">
+              <code class="fingerprint-code">C4C0 F2E7 1458 C486 B78D  377B F617 EDB8 7740 99AB</code>
+              <button
+                type="button"
+                class="copy-mini-btn"
+                data-copy="C4C0F2E71458C486B78D377BF617EDB8774099AB"
+              >
+                Copy
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-actions pgp-downloads">
+            <a class="button primary" href="public-key.asc">
+              Download ASCII Armored Key (.asc)
+            </a>
+            <a
+              class="button secondary"
+              href="https://keys.openpgp.org/search?q=connor@cmclaughlin.work"
+              target="_blank"
+              rel="noreferrer"
+            >
+              View on OpenPGP Keyserver &nearr;
+            </a>
+          </div>
+        </div>
+
+        <div class="pgp-commands">
+          <div class="command-block">
+            <div class="command-header">
+              <span>Import via CLI</span>
+              <button
+                type="button"
+                class="copy-mini-btn"
+                data-copy="curl -s https://cmclaughlin.work/pgp/public-key.asc | gpg --import"
+              >
+                Copy Command
+              </button>
+            </div>
+            <pre><code>curl -s https://cmclaughlin.work/pgp/public-key.asc | gpg --import</code></pre>
+          </div>
+
+          <div class="command-block">
+            <div class="command-header">
+              <span>Verify Fingerprint</span>
+              <button
+                type="button"
+                class="copy-mini-btn"
+                data-copy="gpg --fingerprint connor@cmclaughlin.work"
+              >
+                Copy Command
+              </button>
+            </div>
+            <pre><code>gpg --fingerprint connor@cmclaughlin.work</code></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-left">
+          <span class="footer-brand">CM</span>
+          <p><strong>Connor McLaughlin</strong> &middot; Kettering / Mason, OH</p>
+        </div>
+        <div class="footer-links">
+          <a href="../">&larr; Resume</a>
+          <a href="public-key.asc">public-key.asc</a>
+        </div>
+      </div>
+    </footer>
+  </body>
 </html>

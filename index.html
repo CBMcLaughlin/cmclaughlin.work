@@ -1,22 +1,37 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Connor McLaughlin | IT Systems & Network Engineer</title>
+    <title>Connor McLaughlin | FPA Cleanroom Technician &amp; IT Systems Engineer</title>
     <meta
       name="description"
-      content="Personal resume site for Connor McLaughlin - systems administration, networking, security, and automation."
+      content="Personal resume site for Connor McLaughlin - FPA cleanroom semiconductor processing, optical metrology, IT systems administration, networking, and automation."
     />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("cm-theme");
+          if (saved === "dark" || saved === "light") {
+            document.documentElement.setAttribute("data-theme", saved);
+          } else if (
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches
+          ) {
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" type="text/css" href="styles/normalize.css" />
     <link rel="stylesheet" type="text/css" href="styles/style.css" />
-    <link rel="icon" type="image/x-icon" href="/images/favicon.png" />
+    <link rel="icon" type="image/png" href="/images/favicon.png" />
     <script
       src="https://kit.fontawesome.com/0de83e42cf.js"
       crossorigin="anonymous"
@@ -26,174 +41,578 @@
   </head>
 
   <body>
+    <div class="bg-grid" aria-hidden="true"></div>
     <div class="scroll-progress" id="scroll-progress"></div>
 
     <header class="site-header">
-      <a href="#hero" class="brand">CM</a>
-      <nav>
-        <a href="#skills">Skills</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#certs">Certs</a>
-      </nav>
+      <div class="header-inner">
+        <div class="brand-cluster">
+          <a href="#hero" class="brand" aria-label="Connor McLaughlin — Back to top">
+            <span class="brand-letters">CM</span>
+          </a>
+          <div class="status-readout">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>L3HARRIS &middot; MASON, OH</span>
+          </div>
+        </div>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#skills" data-nav="skills"><span class="nav-idx">01</span>Skills</a>
+          <a href="#experience" data-nav="experience"><span class="nav-idx">02</span>Experience</a>
+          <a href="#projects" data-nav="projects"><span class="nav-idx">03</span>Homelab</a>
+          <a href="#certs" data-nav="certs"><span class="nav-idx">04</span>Credentials</a>
+        </nav>
+
+        <div class="header-controls">
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            aria-label="Toggle Cleanroom light and Darkroom dark theme"
+            title="Switch Cleanroom / Darkroom palette"
+          >
+            <span class="theme-indicator" aria-hidden="true"></span>
+            <span class="theme-label" id="theme-label">Cleanroom</span>
+          </button>
+        </div>
+      </div>
     </header>
 
     <main class="container">
+      <!-- HERO -->
       <section id="hero" class="hero reveal">
-        <p class="eyebrow">IT Systems Administration &amp; Infrastructure</p>
-        <h1>Connor McLaughlin</h1>
-        <p class="typing-line">
-          <span class="prompt-glyph">&gt;</span>
-          <span id="typed-text"></span>
-        </p>
-        <p class="hero-summary">
-          Hands-on support engineer with 6+ years solving real-world endpoint,
-          network, and identity problems across enterprise environments.
-        </p>
-        <div class="hero-actions">
-          <a
-            class="button primary"
-            href="https://www.linkedin.com/in/connor-mclaughlin-3b89a4183/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <i class="fa-brands fa-linkedin"></i> LinkedIn
-          </a>
-          <a class="button ghost" href="#experience">View Experience</a>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow-row">
+              <span class="eyebrow-tag">Electro-Optical Cleanroom</span>
+              <span class="eyebrow-sep" aria-hidden="true">//</span>
+              <span class="eyebrow-sub">IT Systems &amp; Infrastructure</span>
+            </div>
+
+            <h1>Connor McLaughlin</h1>
+
+            <div class="terminal-bar" aria-label="Active specializations">
+              <span class="terminal-tag">ROLE</span>
+              <span class="prompt-glyph" aria-hidden="true">&gt;</span>
+              <span id="typed-text"></span>
+            </div>
+
+            <p class="hero-summary">
+              FPA Cleanroom Technician at <strong>L3Harris Technologies</strong>,
+              handling end-to-end cleanroom processing and optical metrology of
+              Silicon, InSb, and GaSb wafers for infrared photodiode
+              detectors&mdash;backed by 6+ years in enterprise IT systems,
+              networking, and automation.
+            </p>
+
+            <div class="hero-actions">
+              <a
+                class="button primary"
+                href="https://www.linkedin.com/in/connor-mclaughlin-3b89a4183/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                LinkedIn
+              </a>
+              <a class="button secondary" href="#experience">
+                Experience Log
+                <i class="fa-solid fa-arrow-down-long" aria-hidden="true"></i>
+              </a>
+              <a class="button ghost" href="pgp/">
+                <i class="fa-solid fa-key" aria-hidden="true"></i>
+                PGP Key
+              </a>
+            </div>
+          </div>
+
+          <!-- Bespoke FPA Wafer & Optical Reticle Instrument Panel -->
+          <aside class="wafer-panel fiducial-card" id="wafer-panel" aria-label="Focal Plane Array Optical Reticle Diagram">
+            <div class="panel-topbar">
+              <span class="panel-code">OPT-FPA // RETICLE</span>
+              <span class="panel-coord" id="reticle-coord">X:+0.00 Y:+0.00 mm</span>
+            </div>
+
+            <div class="wafer-stage">
+              <svg
+                class="wafer-svg"
+                id="wafer-svg"
+                viewBox="0 0 320 320"
+                role="img"
+                aria-labelledby="wafer-svg-title"
+              >
+                <title id="wafer-svg-title">
+                  Stylized infrared focal plane array semiconductor wafer and optical interferometry reticle
+                </title>
+                <defs>
+                  <radialGradient id="waferGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.14" />
+                    <stop offset="65%" stop-color="var(--amber)" stop-opacity="0.06" />
+                    <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
+                  </radialGradient>
+                  <clipPath id="waferClip">
+                    <!-- Circular wafer with bottom primary orientation flat -->
+                    <path d="M 52,160 A 116,116 0 1,1 268,160 A 116,116 0 0,1 224,256.5 L 96,256.5 A 116,116 0 0,1 52,160 Z" />
+                  </clipPath>
+                </defs>
+
+                <!-- Outer metrology calibration ring -->
+                <circle cx="160" cy="160" r="144" class="reticle-outer-ring" />
+                <circle cx="160" cy="160" r="134" class="reticle-tick-ring" />
+
+                <!-- Interferometric glow -->
+                <circle cx="160" cy="160" r="126" fill="url(#waferGlow)" />
+
+                <!-- Clipped semiconductor wafer interior -->
+                <g clip-path="url(#waferClip)">
+                  <!-- Interferometer phase contour rings -->
+                  <ellipse cx="156" cy="154" rx="112" ry="104" class="fringe-ring fringe-1" />
+                  <ellipse cx="162" cy="158" rx="88" ry="80" class="fringe-ring fringe-2" />
+                  <ellipse cx="158" cy="162" rx="64" ry="57" class="fringe-ring fringe-3" />
+
+                  <!-- Wafer dicing street grid -->
+                  <g class="dicing-streets">
+                    <line x1="40" y1="88" x2="280" y2="88" />
+                    <line x1="40" y1="112" x2="280" y2="112" />
+                    <line x1="40" y1="136" x2="280" y2="136" />
+                    <line x1="40" y1="160" x2="280" y2="160" />
+                    <line x1="40" y1="184" x2="280" y2="184" />
+                    <line x1="40" y1="208" x2="280" y2="208" />
+                    <line x1="40" y1="232" x2="280" y2="232" />
+
+                    <line x1="88" y1="40" x2="88" y2="270" />
+                    <line x1="112" y1="40" x2="112" y2="270" />
+                    <line x1="136" y1="40" x2="136" y2="270" />
+                    <line x1="160" y1="40" x2="160" y2="270" />
+                    <line x1="184" y1="40" x2="184" y2="270" />
+                    <line x1="208" y1="40" x2="208" y2="270" />
+                    <line x1="232" y1="40" x2="232" y2="270" />
+                  </g>
+
+                  <!-- Central active FPA detector array dies (4x4 focal plane array cluster) -->
+                  <g class="fpa-array" id="fpa-array">
+                    <rect x="115" y="115" width="18" height="18" rx="1.5" class="fpa-die" data-die="A1" />
+                    <rect x="139" y="115" width="18" height="18" rx="1.5" class="fpa-die active-die" data-die="A2" />
+                    <rect x="163" y="115" width="18" height="18" rx="1.5" class="fpa-die" data-die="A3" />
+                    <rect x="187" y="115" width="18" height="18" rx="1.5" class="fpa-die" data-die="A4" />
+
+                    <rect x="115" y="139" width="18" height="18" rx="1.5" class="fpa-die" data-die="B1" />
+                    <rect x="139" y="139" width="18" height="18" rx="1.5" class="fpa-die prime-die" data-die="B2" />
+                    <rect x="163" y="139" width="18" height="18" rx="1.5" class="fpa-die prime-die" data-die="B3" />
+                    <rect x="187" y="139" width="18" height="18" rx="1.5" class="fpa-die active-die" data-die="B4" />
+
+                    <rect x="115" y="163" width="18" height="18" rx="1.5" class="fpa-die active-die" data-die="C1" />
+                    <rect x="139" y="163" width="18" height="18" rx="1.5" class="fpa-die prime-die" data-die="C2" />
+                    <rect x="163" y="163" width="18" height="18" rx="1.5" class="fpa-die prime-die" data-die="C3" />
+                    <rect x="187" y="163" width="18" height="18" rx="1.5" class="fpa-die" data-die="C4" />
+
+                    <rect x="115" y="187" width="18" height="18" rx="1.5" class="fpa-die" data-die="D1" />
+                    <rect x="139" y="187" width="18" height="18" rx="1.5" class="fpa-die" data-die="D2" />
+                    <rect x="163" y="187" width="18" height="18" rx="1.5" class="fpa-die active-die" data-die="D3" />
+                    <rect x="187" y="187" width="18" height="18" rx="1.5" class="fpa-die" data-die="D4" />
+                  </g>
+                </g>
+
+                <!-- Wafer perimeter outline with primary flat -->
+                <path
+                  d="M 44.5,160 A 116,116 0 1,1 275.5,160 A 116,116 0 0,1 224,256.5 L 96,256.5 A 116,116 0 0,1 44.5,160 Z"
+                  class="wafer-outline"
+                />
+
+                <!-- Precision alignment crosshairs & fiducials -->
+                <g class="reticle-axes">
+                  <line x1="160" y1="12" x2="160" y2="54" />
+                  <line x1="160" y1="266" x2="160" y2="308" />
+                  <line x1="12" y1="160" x2="54" y2="160" />
+                  <line x1="266" y1="160" x2="308" y2="160" />
+                  <!-- Center target reticle -->
+                  <circle cx="160" cy="160" r="34" class="reticle-target" />
+                </g>
+
+                <!-- Primary flat indicator label -->
+                <text x="160" y="272" text-anchor="middle" class="wafer-flat-label">
+                  PRIMARY FLAT &lang;100&rang;
+                </text>
+              </svg>
+            </div>
+
+            <div class="panel-readouts">
+              <div class="readout-item">
+                <span class="readout-key">SUBSTRATES</span>
+                <span class="readout-val">Si &middot; InSb &middot; GaSb</span>
+              </div>
+              <div class="readout-item">
+                <span class="readout-key">METROLOGY</span>
+                <span class="readout-val" id="die-readout">Zygo &middot; FTIR &middot; Keyence</span>
+              </div>
+            </div>
+          </aside>
         </div>
-        <ul class="spec-line">
-          <li><strong>6+</strong> years in IT</li>
-          <li><strong>L1&ndash;L3</strong> support coverage</li>
-          <li><strong>Hybrid</strong> remote + onsite</li>
-        </ul>
+
+        <!-- Telemetry / Spec Strip -->
+        <dl class="telemetry-strip">
+          <div class="telemetry-cell">
+            <dt>Current Assignment</dt>
+            <dd>IR FPA Cleanroom Production</dd>
+          </div>
+          <div class="telemetry-cell">
+            <dt>IT &amp; Systems Tenure</dt>
+            <dd>6+ Years (L1&ndash;L3 Escalation)</dd>
+          </div>
+          <div class="telemetry-cell">
+            <dt>Core Platforms</dt>
+            <dd>RHEL &middot; NixOS &middot; Windows / AD</dd>
+          </div>
+          <div class="telemetry-cell">
+            <dt>RF Callsign</dt>
+            <dd>KE8WAO (FCC General Class)</dd>
+          </div>
+        </dl>
       </section>
 
+      <!-- 01 // CORE SKILLS -->
       <section id="skills" class="reveal">
         <div class="section-head">
-          <p class="eyebrow">Core Skills</p>
+          <div class="section-title-wrap">
+            <span class="section-index">01 // CAPABILITIES</span>
+            <h2>Technical Domains</h2>
+          </div>
           <hr />
         </div>
-        <div class="skill-grid">
-          <article>
-            <h3>Networking</h3>
-            <p>DHCP, SLAAC, DNS, TCP/IP, VLAN segmentation, firewalling</p>
+
+        <div class="capability-grid">
+          <article class="capability-card fiducial-card capability-featured">
+            <div class="cap-meta">
+              <span class="cap-code">FAB-01</span>
+              <span class="cap-domain">Semiconductor</span>
+            </div>
+            <h3>Cleanroom &amp; Wafer Processing</h3>
+            <p>
+              End-to-end processing of optical substrates, precision mounting,
+              bonding, thinning, and wet-bench chemical/mechanical surface prep.
+            </p>
+            <ul class="pill-list" aria-label="Cleanroom equipment and materials">
+              <li>Si / InSb / GaSb</li>
+              <li>SSEC</li>
+              <li>SRD</li>
+              <li>Branson Ultrasonic</li>
+              <li>Trion</li>
+            </ul>
           </article>
-          <article>
+
+          <article class="capability-card fiducial-card capability-featured">
+            <div class="cap-meta">
+              <span class="cap-code">MET-02</span>
+              <span class="cap-domain">Characterization</span>
+            </div>
+            <h3>Optical Metrology &amp; PLM</h3>
+            <p>
+              Surface profile and optical quality verification paired with
+              daily calibration standards and revision-controlled documentation.
+            </p>
+            <ul class="pill-list" aria-label="Metrology and PLM systems">
+              <li>Zygo Interferometry</li>
+              <li>FTIR Reflectance</li>
+              <li>Keyence Laser</li>
+              <li>Teamcenter</li>
+            </ul>
+          </article>
+
+          <article class="capability-card fiducial-card">
+            <div class="cap-meta">
+              <span class="cap-code">NET-03</span>
+              <span class="cap-domain">Infrastructure</span>
+            </div>
+            <h3>Network Architecture</h3>
+            <p>
+              Enterprise and segmented multi-zone routing, dual-stack IPv4/IPv6
+              addressing, VLAN isolation, and layered firewall policy design.
+            </p>
+            <ul class="pill-list" aria-label="Networking technologies">
+              <li>TCP/IP</li>
+              <li>VLANs</li>
+              <li>DHCP / SLAAC</li>
+              <li>DNS</li>
+              <li>RouterOS</li>
+            </ul>
+          </article>
+
+          <article class="capability-card fiducial-card">
+            <div class="cap-meta">
+              <span class="cap-code">SYS-04</span>
+              <span class="cap-domain">Enterprise IT</span>
+            </div>
             <h3>Microsoft Ecosystem</h3>
-            <p>Active Directory, Entra ID, SCCM, O365, Windows administration</p>
+            <p>
+              Directory services, identity management, OS deployment imaging,
+              group policy troubleshooting, and fleet lifecycle administration.
+            </p>
+            <ul class="pill-list" aria-label="Microsoft technologies">
+              <li>Active Directory</li>
+              <li>Entra ID</li>
+              <li>SCCM</li>
+              <li>Microsoft 365</li>
+              <li>GPO</li>
+            </ul>
           </article>
-          <article>
+
+          <article class="capability-card fiducial-card">
+            <div class="cap-meta">
+              <span class="cap-code">LNX-05</span>
+              <span class="cap-domain">Systems</span>
+            </div>
             <h3>Linux Administration</h3>
-            <p>RHEL 9, Ubuntu, NixOS, hardening, service operations</p>
+            <p>
+              Declarative and enterprise Linux environments, mandatory access
+              control hardening, private cloud hosting, and service operations.
+            </p>
+            <ul class="pill-list" aria-label="Linux platforms">
+              <li>RHEL 9</li>
+              <li>NixOS</li>
+              <li>Debian / Ubuntu</li>
+              <li>SELinux</li>
+              <li>Nginx</li>
+            </ul>
           </article>
-          <article>
-            <h3>Platform &amp; Automation</h3>
-            <p>KVM, Hyper-V, Proxmox, PowerShell, Python scripting</p>
+
+          <article class="capability-card fiducial-card">
+            <div class="cap-meta">
+              <span class="cap-code">AUT-06</span>
+              <span class="cap-domain">Tooling</span>
+            </div>
+            <h3>Virtualization &amp; Automation</h3>
+            <p>
+              Hypervisor management and custom scripting workflows to automate
+              repetitive operational tasks, remote execution, and AD tooling.
+            </p>
+            <ul class="pill-list" aria-label="Virtualization and scripting tools">
+              <li>PowerShell</li>
+              <li>Python</li>
+              <li>Proxmox</li>
+              <li>KVM</li>
+              <li>Hyper-V</li>
+            </ul>
           </article>
         </div>
       </section>
 
+      <!-- 02 // WORK EXPERIENCE -->
       <section id="experience" class="reveal">
         <div class="section-head with-actions">
-          <p class="eyebrow">Work Experience</p>
-          <div class="chip-group" id="experience-filter">
-            <button class="chip active" data-filter="all">All</button>
-            <button class="chip" data-filter="onsite">Onsite</button>
-            <button class="chip" data-filter="remote">Remote</button>
+          <div class="section-title-wrap">
+            <span class="section-index">02 // CAREER LOG</span>
+            <h2>Work Experience</h2>
+          </div>
+
+          <div class="chip-group" id="experience-filter" role="group" aria-label="Filter experience by work mode">
+            <button type="button" class="chip active" data-filter="all">
+              All <span class="chip-count">5</span>
+            </button>
+            <button type="button" class="chip" data-filter="onsite">
+              Onsite <span class="chip-count">3</span>
+            </button>
+            <button type="button" class="chip" data-filter="remote">
+              Remote <span class="chip-count">2</span>
+            </button>
           </div>
         </div>
-        <hr />
+        <hr class="section-divider" />
 
         <div class="timeline">
+          <!-- Role 1: L3Harris Cleanroom -->
+          <article class="timeline-item current-role" data-mode="onsite">
+            <div class="timeline-rail" aria-hidden="true">
+              <span class="timeline-node"></span>
+            </div>
+
+            <div class="timeline-card fiducial-card">
+              <div class="timeline-header">
+                <div>
+                  <div class="company-row">
+                    <h3>L3Harris Technologies</h3>
+                    <span class="badge badge-amber">Current &middot; Direct Hire</span>
+                  </div>
+                  <p class="role">FPA Cleanroom Technician &middot; Mason, OH</p>
+                </div>
+                <div class="timeline-meta">
+                  <span class="date-range">Sept 2026 &ndash; Present</span>
+                  <span class="tag">Onsite</span>
+                </div>
+              </div>
+
+              <ul class="role-bullets">
+                <li>
+                  Process optical Si, InSb, and GaSb substrates for infrared
+                  photodiode detectors, executing precision wafer mounting,
+                  bonding, and thinning with custom alignment jigs, vacuum
+                  chucks, and optical epoxies.
+                </li>
+                <li>
+                  Perform cleanroom surface preparation and wet-bench cleaning
+                  workflows across SSEC processors, spin rinse dryers (SRD), and
+                  Branson ultrasonic baths.
+                </li>
+                <li>
+                  Conduct optical and surface metrology using Zygo laser
+                  interferometers/profilometers, FTIR reflectance, and Keyence
+                  laser microscopes.
+                </li>
+                <li>
+                  Operate Trion processing equipment, maintain daily tool
+                  standards and lab inventory, and manage process documentation
+                  via Teamcenter revision control.
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Role 2: Bell Techlogix -->
           <article class="timeline-item" data-mode="onsite">
-            <div class="timeline-meta">
-              <span>May 2025 &ndash; Present</span>
-              <span class="tag">Onsite</span>
+            <div class="timeline-rail" aria-hidden="true">
+              <span class="timeline-node"></span>
             </div>
-            <div class="timeline-body">
-              <h3>Bell Techlogix</h3>
-              <p class="role">Deskside Support Engineer &middot; L3Harris Contract</p>
-              <ul>
+
+            <div class="timeline-card">
+              <div class="timeline-header">
+                <div>
+                  <div class="company-row">
+                    <h3>Bell Techlogix</h3>
+                  </div>
+                  <p class="role">Deskside Support Engineer &middot; L3Harris Contract (Mason, OH)</p>
+                </div>
+                <div class="timeline-meta">
+                  <span class="date-range">May 2025 &ndash; July 2026</span>
+                  <span class="tag">Onsite</span>
+                </div>
+              </div>
+
+              <ul class="role-bullets">
                 <li>
-                  Provided deskside IT support for a 800+ user enterprise environment, maintaining a 98% first-contact resolution rate for complex hardware, software, authentication, and network issues requiring advanced hands-on troubleshooting.
+                  Provided deskside IT support for an 800+ user enterprise
+                  environment, maintaining a 98% first-contact resolution rate
+                  for complex hardware, software, authentication, and network
+                  issues requiring advanced hands-on troubleshooting.
                 </li>
                 <li>
-                  Deployed and configured an average of 35 Windows desktops and laptops weekly, helping to streamline imaging, driver installation, Active Directory provisioning, domain integration, and user profile migration where required.
+                  Deployed and configured an average of 35 Windows desktops and
+                  laptops weekly, streamlining imaging, driver installation,
+                  Active Directory provisioning, domain integration, and user
+                  profile migration.
                 </li>
                 <li>
-                  Oversee asset lifecycle management encompassing hardware
-                  refreshes, break/fix equipment replacement, and service request
-                  documentation to ensure contract compliance and inventory accuracy.
+                  Oversaw asset lifecycle management encompassing hardware
+                  refreshes, break/fix equipment replacement, and service
+                  request documentation to ensure contract compliance and
+                  inventory accuracy.
                 </li>
                 <li>
-                  Partner with vendor support and internal IT teams to escalate
-                  critical issues, coordinate warranty-based hardware repairs, and
-                  implement solutions for systemic issues including group policy
-                  conflicts, application configuration problems, and software
-                  compatibility issues.
+                  Partnered with vendor support and internal IT teams to
+                  escalate critical issues, coordinate warranty-based hardware
+                  repairs, and implement solutions for systemic issues including
+                  group policy conflicts, application configuration problems,
+                  and software compatibility issues.
                 </li>
               </ul>
             </div>
           </article>
 
+          <!-- Role 3: Atos L3 -->
           <article class="timeline-item" data-mode="remote">
-            <div class="timeline-meta">
-              <span>Sept 2023 &ndash; May 2025</span>
-              <span class="tag">Remote</span>
+            <div class="timeline-rail" aria-hidden="true">
+              <span class="timeline-node"></span>
             </div>
-            <div class="timeline-body">
-              <h3>Atos / WebHelp</h3>
-              <p class="role">Level 3 IT Administrator &middot; Northrop Grumman Contract</p>
-              <ul>
+
+            <div class="timeline-card">
+              <div class="timeline-header">
+                <div>
+                  <div class="company-row">
+                    <h3>Atos / WebHelp</h3>
+                    <span class="badge badge-subtle">Promoted to L3</span>
+                  </div>
+                  <p class="role">Level 3 IT Administrator &middot; Northrop Grumman Contract</p>
+                </div>
+                <div class="timeline-meta">
+                  <span class="date-range">Sept 2023 &ndash; May 2025</span>
+                  <span class="tag tag-remote">Remote</span>
+                </div>
+              </div>
+
+              <ul class="role-bullets">
                 <li>
-                  Investigated and documented novel and systemic incidents across
-                  OS, app, networking, and authentication domains.
+                  Investigated and documented novel and systemic incidents
+                  across OS, application, networking, and authentication
+                  domains.
                 </li>
                 <li>
-                  Built PowerShell automation workflows for SCCM, AD, and remote
-                  command execution.
+                  Built PowerShell automation workflows for SCCM, Active
+                  Directory, and remote command execution.
                 </li>
               </ul>
             </div>
           </article>
 
+          <!-- Role 4: Atos L2 -->
           <article class="timeline-item" data-mode="remote">
-            <div class="timeline-meta">
-              <span>July 2021 &ndash; Sept 2023</span>
-              <span class="tag">Remote</span>
+            <div class="timeline-rail" aria-hidden="true">
+              <span class="timeline-node"></span>
             </div>
-            <div class="timeline-body">
-              <h3>Atos / WebHelp</h3>
-              <p class="role">Level 2 IT Administrator &middot; Siemens + Entergy Contracts</p>
-              <ul>
+
+            <div class="timeline-card">
+              <div class="timeline-header">
+                <div>
+                  <div class="company-row">
+                    <h3>Atos / WebHelp</h3>
+                    <span class="badge badge-subtle">Promoted to L2</span>
+                  </div>
+                  <p class="role">Level 2 IT Administrator &middot; Siemens + Entergy Contracts</p>
+                </div>
+                <div class="timeline-meta">
+                  <span class="date-range">July 2021 &ndash; Sept 2023</span>
+                  <span class="tag tag-remote">Remote</span>
+                </div>
+              </div>
+
+              <ul class="role-bullets">
                 <li>
-                  Led onboarding and readiness training for new hires, aligned to
-                  KPI and environment requirements.
+                  Led onboarding and readiness training for new hires, aligned
+                  to KPI and enterprise environment requirements.
                 </li>
                 <li>
                   Handled second-level escalation queues for complex,
-                  research-heavy issues.
+                  research-heavy technical issues.
                 </li>
               </ul>
             </div>
           </article>
 
+          <!-- Role 5: Atos L1 -->
           <article class="timeline-item" data-mode="onsite">
-            <div class="timeline-meta">
-              <span>July 2019 &ndash; July 2021</span>
-              <span class="tag">Onsite</span>
+            <div class="timeline-rail" aria-hidden="true">
+              <span class="timeline-node"></span>
             </div>
-            <div class="timeline-body">
-              <h3>Atos / WebHelp</h3>
-              <p class="role">Level 1 IT Administrator &middot; City of San Diego Contract</p>
-              <ul>
+
+            <div class="timeline-card">
+              <div class="timeline-header">
+                <div>
+                  <div class="company-row">
+                    <h3>Atos / WebHelp</h3>
+                  </div>
+                  <p class="role">Level 1 IT Administrator &middot; City of San Diego Contract</p>
+                </div>
+                <div class="timeline-meta">
+                  <span class="date-range">July 2019 &ndash; July 2021</span>
+                  <span class="tag">Onsite</span>
+                </div>
+              </div>
+
+              <ul class="role-bullets">
                 <li>
-                  Built a PowerShell TUI that improved helpdesk AD operations and
-                  reduced handling time.
+                  Built a PowerShell TUI utility that streamlined helpdesk
+                  Active Directory operations and reduced ticket handling time.
                 </li>
                 <li>
-                  Served as first-line support, managing 30-40 calls/tickets per
-                  day.
+                  Served as first-line technical support, managing 30&ndash;40
+                  calls and tickets per day.
                 </li>
               </ul>
             </div>
@@ -201,15 +620,23 @@
         </div>
       </section>
 
+      <!-- 03 // HOMELAB PROJECTS -->
       <section id="projects" class="reveal">
         <div class="section-head">
-          <p class="eyebrow">Homelab Projects</p>
+          <div class="section-title-wrap">
+            <span class="section-index">03 // INFRASTRUCTURE LAB</span>
+            <h2>Homelab &amp; Systems Architecture</h2>
+          </div>
           <hr />
         </div>
+
         <div class="project-grid">
-          <article class="project">
-            <p class="project-meta">MikroTik &middot; RouterOS</p>
-            <h3>Networking</h3>
+          <article class="project-card fiducial-card">
+            <div class="project-top">
+              <span class="project-id">LAB-01</span>
+              <span class="project-stack">MikroTik &middot; RouterOS</span>
+            </div>
+            <h3>Segmented Dual-Stack Networking</h3>
             <p>
               Architected segmented VLAN/subnet topology for home, services, and
               camera zones. Implemented dual-stack routing, DHCP + IPv6
@@ -217,63 +644,128 @@
               controlled inter-zone communication.
             </p>
           </article>
-          <article class="project">
-            <p class="project-meta">Dell PowerEdge &middot; RHEL 9</p>
-            <h3>Server Administration</h3>
+
+          <article class="project-card fiducial-card">
+            <div class="project-top">
+              <span class="project-id">LAB-02</span>
+              <span class="project-stack">Dell PowerEdge &middot; RHEL 9</span>
+            </div>
+            <h3>Hardened Private Cloud Server</h3>
             <p>
-              Deployed and maintain NextCloud with SELinux hardening and
-              Cloudflare Zero Trust access, delivering private cloud utility
-              with enterprise-style controls in a homelab footprint.
+              Deployed and maintain NextCloud with SELinux mandatory access
+              hardening and Cloudflare Zero Trust access, delivering private
+              cloud utility with enterprise-style controls in a homelab
+              footprint.
             </p>
           </article>
-          <article class="project">
-            <p class="project-meta">AWS &middot; Nginx &middot; Debian</p>
-            <h3>Cloud Infrastructure</h3>
+
+          <article class="project-card fiducial-card">
+            <div class="project-top">
+              <span class="project-id">LAB-03</span>
+              <span class="project-stack">AWS &middot; Nginx &middot; Debian</span>
+            </div>
+            <h3>Cloud Web &amp; Mail Security Stack</h3>
             <p>
               Operate a secure Lightsail-hosted WordPress stack and integrated
-              email security with DMARC, DKIM, and SPF while tracking
-              performance through Search Console analytics.
+              email authentication with DMARC, DKIM, and SPF while tracking
+              search performance through Search Console analytics.
             </p>
           </article>
-          <article class="project">
-            <p class="project-meta">NixOS &middot; Home Manager &middot; GitHub</p>
+
+          <article class="project-card fiducial-card">
+            <div class="project-top">
+              <span class="project-id">LAB-04</span>
+              <span class="project-stack">NixOS &middot; Home Manager &middot; Git</span>
+            </div>
             <h3>Declarative Systems Management</h3>
             <p>
-              Configured a reproducible desktop environment utilizing NixOS and
-              Home Manager, creating modular, version-controlled system
-              configurations for daily operations.
+              Configured a reproducible Linux desktop environment utilizing
+              NixOS and Home Manager, maintaining modular, version-controlled
+              system configurations for daily operations.
             </p>
           </article>
         </div>
       </section>
 
+      <!-- 04 // CERTIFICATIONS, LICENSING & CRYPTO -->
       <section id="certs" class="reveal">
         <div class="section-head">
-          <p class="eyebrow">Certifications</p>
+          <div class="section-title-wrap">
+            <span class="section-index">04 // CREDENTIALS &amp; IDENTITY</span>
+            <h2>Certifications &amp; Licensing</h2>
+          </div>
           <hr />
         </div>
+
         <div class="cert-grid">
-          <article class="cert-item">
+          <article class="cert-card fiducial-card">
+            <span class="cert-code">CERT // COMP-NET+</span>
             <h3>CompTIA Network+ ce</h3>
-            <p class="cert-meta">Issued June 2024</p>
+            <p class="cert-meta">Issued June 2024 &middot; Active</p>
             <a
+              class="cert-link"
               href="https://www.credly.com/badges/42e1aaf4-e360-490a-aa94-7adb4d442455/public_url"
               target="_blank"
               rel="noreferrer"
-              >Verify Credential <i class="fa-solid fa-arrow-up-right-from-square"></i
-            ></a>
+            >
+              Verify on Credly
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
           </article>
 
-          <article class="cert-item">
-            <h3>FCC Amateur Radio License (General Class)</h3>
-            <p class="cert-meta">Callsign KE8WAO &middot; Issued April 2026</p>
+          <article class="cert-card fiducial-card">
+            <span class="cert-code">FCC // AMATEUR RADIO</span>
+            <h3>General Class Operator</h3>
+            <p class="cert-meta">Callsign <strong>KE8WAO</strong> &middot; Issued April 2026</p>
+            <span class="cert-note">HF / VHF / UHF Amateur Spectrum Privileges</span>
+          </article>
+
+          <article class="cert-card fiducial-card">
+            <span class="cert-code">PGP // CRYPTOGRAPHIC ID</span>
+            <h3>OpenPGP Public Key</h3>
+            <p class="cert-meta">Key ID <code>F617EDB8774099AB</code></p>
+            <div class="cert-actions">
+              <a class="cert-link" href="pgp/">
+                Key &amp; Import Guide
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+              <button
+                type="button"
+                class="copy-mini-btn"
+                data-copy="C4C0F2E71458C486B78D377BF617EDB8774099AB"
+                aria-label="Copy full PGP fingerprint"
+              >
+                Copy FPR
+              </button>
+            </div>
           </article>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p>Connor McLaughlin &middot; Kettering, OH</p>
+      <div class="footer-inner">
+        <div class="footer-left">
+          <span class="footer-brand">CM</span>
+          <p>
+            <strong>Connor McLaughlin</strong> &middot; Kettering / Mason, OH &middot;
+            <span class="mono-dim">KE8WAO</span>
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <a
+            href="https://www.linkedin.com/in/connor-mclaughlin-3b89a4183/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            LinkedIn
+          </a>
+          <a href="pgp/">PGP</a>
+          <a href=".well-known/security.txt">security.txt</a>
+          <a href="#hero">Top &uarr;</a>
+        </div>
+      </div>
     </footer>
   </body>
 </html>
